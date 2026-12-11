@@ -1,0 +1,26 @@
+--- a/src/serial_tcpraw.c
++++ b/src/serial_tcpraw.c
+@@ -285,7 +285,7 @@
+ 	total = 0;
+ 	while (count) {
+ 		ret = sr_tcp_read_bytes(serial->tcp_dev,
+-			buf, count, nonblocking);
++			buf, count, nonblocking || timeout_ms);
+ 		if (ret < 0 && !total) {
+ 			sr_err("Failed to receive TCP data.");
+ 			break;
+@@ -312,7 +312,14 @@
+ 	return total;
+ }
+ 
++/* TCP writes are synchronous in the loopback fixture. No UART FIFO exists. */
++static int ser_tcpraw_drain(struct sr_serial_dev_inst *serial)
++{
++	return (serial && serial->tcp_dev) ? SR_OK : SR_ERR_ARG;
++}
++
+ static struct ser_lib_functions serlib_tcpraw = {
++	.drain = ser_tcpraw_drain,
+ 	.open = ser_tcpraw_open,
+ 	.close = ser_tcpraw_close,
+ 	.write = ser_tcpraw_write,

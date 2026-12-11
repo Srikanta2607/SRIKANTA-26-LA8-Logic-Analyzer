@@ -1,0 +1,14 @@
+[General]
+views=1
+
+[view0]
+scale=1.25e-8
+v_offset=-21
+D2\trace_height=30
+D3\trace_height=30
+D4\trace_height=30
+D5\trace_height=30
+D6\trace_height=30
+D7\trace_height=30
+D8\trace_height=30
+D9\trace_height=30

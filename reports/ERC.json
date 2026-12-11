@@ -1,0 +1,52 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-10T21:57:25",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/5b0ebd88-1411-519c-92ba-a9e2e0bfee82",
+            "violations": []
+        },
+        {
+            "path": "/USB-C and 3.3 V supply/",
+            "uuid_path": "/5b0ebd88-1411-519c-92ba-a9e2e0bfee82/68156362-c3f0-5bcc-8fce-aaf0817e6c83",
+            "violations": []
+        },
+        {
+            "path": "/Probe inputs and protection/",
+            "uuid_path": "/5b0ebd88-1411-519c-92ba-a9e2e0bfee82/5b2c138a-8d47-5439-b43c-1593da0e994d",
+            "violations": []
+        },
+        {
+            "path": "/Clock, flash and service/",
+            "uuid_path": "/5b0ebd88-1411-519c-92ba-a9e2e0bfee82/dc15a111-838f-5232-9927-bf418ac8c2db",
+            "violations": []
+        }
+    ],
+    "source": "Logic_Analyzer.kicad_sch"
+}

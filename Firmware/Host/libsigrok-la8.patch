@@ -1,0 +1,283 @@
+--- a/src/hardware/raspberrypi-pico/api.c
++++ b/src/hardware/raspberrypi-pico/api.c
+@@ -101,6 +101,16 @@
+ 	SR_MHZ(240),
+ };
+ 
++/* Only offer exact clock divisors for the LA-8 board. */
++static const uint64_t la8_rates[] = {
++	SR_KHZ(5), SR_KHZ(10), SR_KHZ(20), SR_KHZ(50), SR_KHZ(100), SR_KHZ(200),
++	SR_KHZ(500), SR_MHZ(1), SR_MHZ(2), SR_MHZ(4), SR_MHZ(5), SR_MHZ(6),
++	SR_MHZ(8), SR_MHZ(10), SR_MHZ(12), SR_MHZ(15), SR_MHZ(20), SR_MHZ(24),
++};
++static const int32_t la8_matches[] = {
++	SR_TRIGGER_ZERO, SR_TRIGGER_ONE, SR_TRIGGER_RISING, SR_TRIGGER_FALLING,
++};
++
+ static const uint32_t drvopts[] = {
+ 	SR_CONF_OSCILLOSCOPE,
+ 	SR_CONF_LOGIC_ANALYZER,
+@@ -212,7 +222,7 @@
+ 	 * where xx are number of analog channels, y is bytes per analog sample
+ 	 * (7 bits per byte), zz is number of digital channels, and VV is two digit
+ 	 * version# which must be 02 */
+-	if ((num_read < 16) || (strncmp(buf, "SRPICO,A", 8)) \
++	if ((num_read != 17) || (strncmp(buf, "SRPICO,A", 8)) \
+ 		|| (buf[11] != 'D') || (buf[15] != '0') || (buf[16] != '2')) {
+ 		sr_err("ERROR: Bad response string %s %d", buf, num_read);
+ 		return NULL;
+@@ -243,6 +253,16 @@
+ 	}
+ 
+ 	devc = g_malloc0(sizeof(struct dev_context));
++	/* The 8D/0A identity is shared. Positively identify the board extension
++	 * before changing rates, limits or the legacy software-trigger path. */
++	if (!num_a && num_d == 8 && send_serial_w_resp(serial, "v\n", buf, 5) == 5 &&
++			!memcmp(buf, "LA8R1", 5)) {
++		devc->la8 = TRUE;
++		g_free(sdi->vendor);
++		g_free(sdi->model);
++		sdi->vendor = g_strdup("SRIKANTA_26");
++		sdi->model = g_strdup("LA-8");
++	}
+ 	devc->a_size = a_size;
+ 	devc->num_a_channels = num_a;
+ 	devc->num_d_channels = num_d;
+@@ -325,6 +345,11 @@
+ 	devc->rxstate = RX_IDLE;
+ 	/*Set an initial value as various code relies on an inital value. */
+ 	devc->limit_samples = 1000;
++	if (devc->la8) {
++		devc->sample_rate = SR_MHZ(24);
++		devc->capture_ratio = 0;
++		devc->limit_samples = 65536;
++	}
+ 
+ 	sdi->priv = devc;
+ 
+@@ -354,14 +379,23 @@
+ 	sr_dbg("Got config_set key %d \n", key);
+ 	switch (key) {
+ 	case SR_CONF_SAMPLERATE:
++		if (devc->la8) {
++			uint64_t rate = g_variant_get_uint64(data);
++			if (rate < 5000 || rate > SR_MHZ(24) || SR_MHZ(120) % rate)
++				return SR_ERR_ARG;
++		}
+ 		devc->sample_rate = g_variant_get_uint64(data);
+ 		sr_dbg("config_set sr %lu\n", devc->sample_rate);
+ 		break;
+ 	case SR_CONF_LIMIT_SAMPLES:
++		if (devc->la8 && (!g_variant_get_uint64(data) || g_variant_get_uint64(data) > 65536))
++			return SR_ERR_ARG;
+ 		devc->limit_samples = g_variant_get_uint64(data);
+ 		sr_dbg("config_set slimit %" PRIu64 "\n", devc->limit_samples);
+ 		break;
+ 	case SR_CONF_CAPTURE_RATIO:
++		if (devc->la8 && g_variant_get_uint64(data))
++			return SR_ERR_ARG;
+ 		devc->capture_ratio = g_variant_get_uint64(data);
+ 		break;
+ 
+@@ -424,6 +458,20 @@
+ 		return SR_ERR_ARG;
+ 	}
+ 
++	struct dev_context *devc = sdi->priv;
++	if (devc->la8) {
++		switch (key) {
++		case SR_CONF_SAMPLERATE:
++			*data = std_gvar_samplerates(ARRAY_AND_SIZE(la8_rates));
++			return SR_OK;
++		case SR_CONF_TRIGGER_MATCH:
++			*data = std_gvar_array_i32(ARRAY_AND_SIZE(la8_matches));
++			return SR_OK;
++		case SR_CONF_LIMIT_SAMPLES:
++			*data = std_gvar_tuple_u64(1, 65536);
++			return SR_OK;
++		}
++	}
+ 	sr_dbg("Start config_list with key %X", key);
+ 	switch (key) {
+ 	case SR_CONF_SAMPLERATE:
+@@ -448,6 +496,34 @@
+ 	return SR_OK;
+ }
+ 
++/* Emit one on-device WAIT condition before finite acquisition. */
++static int la8_trigger(const struct sr_dev_inst *sdi, char *cmd, size_t size)
++{
++	struct sr_trigger *trigger = sr_session_trigger_get(sdi->session);
++	struct sr_trigger_stage *stage;
++	struct sr_trigger_match *match;
++	unsigned int mode;
++
++	cmd[0] = 0;
++	if (!trigger)
++		return SR_OK;
++	if (g_slist_length(trigger->stages) != 1)
++		return SR_ERR_ARG;
++	stage = trigger->stages->data;
++	if (g_slist_length(stage->matches) != 1)
++		return SR_ERR_ARG;
++	match = stage->matches->data;
++	if (!match->channel->enabled || match->channel->index < 0 || match->channel->index > 7)
++		return SR_ERR_ARG;
++	for (mode = 0; mode < ARRAY_SIZE(la8_matches); ++mode) {
++		if (match->match == la8_matches[mode]) {
++			g_snprintf(cmd, size, "t%u%02d\n", mode, match->channel->index + 2);
++			return SR_OK;
++		}
++	}
++	return SR_ERR_ARG;
++}
++
+ static int dev_acquisition_start(const struct sr_dev_inst *sdi)
+ {
+ 	struct sr_serial_dev_inst *serial;
+@@ -462,6 +538,10 @@
+ 	int i, num_read;
+ 
+ 	devc = sdi->priv;
++	char trigger_cmd[8] = { 0 };
++	if (devc->la8 && la8_trigger(sdi, trigger_cmd, sizeof(trigger_cmd)) != SR_OK)
++		return SR_ERR_ARG;
++	devc->la8_marker_pending = FALSE;
+ 	sr_dbg("Enter acq start");
+ 	sr_dbg("dsbstart %d", devc->dig_sample_bytes);
+ 
+@@ -518,7 +598,7 @@
+ 	int invalid = 0;
+ 	for (i = 0; i < 32; i++) {
+ 		if ((devc->d_chan_mask >> i) & 1) {
+-			if (invalid) {
++			if (invalid && !devc->la8) {
+ 				sr_err("Digital channel mask 0x%X not continous",
+ 					devc->d_chan_mask);
+ 				return SR_ERR;
+@@ -619,6 +699,8 @@
+ 	 * A non "*" in the first character blocks the start. */
+ 	sprintf(tmpstr, "R%lu\n", devc->sample_rate);
+ 	num_read = send_serial_w_resp(serial, tmpstr, buf, 30);
++	if (num_read <= 0)
++		return SR_ERR;
+ 	buf[num_read] = 0;
+ 	if ((num_read > 1) && (buf[0] == '*'))
+ 		sr_dbg("Sample rate to device success with resp %s", buf);
+@@ -670,7 +752,7 @@
+ 	 * sending untriggered samples across USB.  Thus this code will remain but
+ 	 * likely may not be used by the device, unless HW based triggers are
+ 	 * implemented */
+-	if ((trigger = sr_session_trigger_get(sdi->session))) {
++	if (!devc->la8 && (trigger = sr_session_trigger_get(sdi->session))) {
+ 		if (g_slist_length(trigger->stages) > 1)
+ 			return SR_ERR_NA;
+ 
+@@ -752,6 +834,11 @@
+ 	} else {
+ 		devc->trigger_fired = TRUE;
+ 		devc->pretrig_entries = 0;
++		if (trigger_cmd[0]) {
++			if (send_serial_w_ack(serial, trigger_cmd) != SR_OK)
++				return SR_ERR;
++			devc->la8_marker_pending = TRUE;
++		}
+ 		sr_info("Entering fixed sample mode");
+ 		serial_source_add(sdi->session, serial, G_IO_IN, 200,
+ 			raspberrypi_pico_receive, (void*)sdi);
+@@ -765,7 +852,7 @@
+ 
+ 	sr_dbg("dsbstartend %d", devc->dig_sample_bytes);
+ 
+-	if (devc->trigger_fired)
++	if (devc->trigger_fired && !devc->la8_marker_pending)
+ 		std_session_send_df_trigger(sdi);
+ 
+ 	/* Keep this at the end as we don't want to be RX_ACTIVE unless everything
+--- a/src/hardware/raspberrypi-pico/protocol.c
++++ b/src/hardware/raspberrypi-pico/protocol.c
+@@ -77,6 +77,8 @@
+ 	 * for the rest. */
+ 	for (i = 0; i < 1000; i++) {	/* wait up to 1 second in ms increments */
+ 		num_read = serial_read_blocking(serial, resp, cnt, 1);
++		if (num_read < 0)
++			return -1;
+ 		if (num_read > 0)
+ 			break;
+ 	}
+@@ -84,8 +86,12 @@
+ 	/* Since the serial port is USB CDC we can't calculate timeouts based on
+ 	 * baud rate but even if the response is split between two USB transfers,
+ 	 * 10ms should be plenty. */
+-	num_read += serial_read_blocking(serial, &(resp[num_read]), cnt - num_read,
+-		10);
++	if ((size_t)num_read < cnt) {
++		int more = serial_read_blocking(serial, resp + num_read, cnt - num_read, 10);
++		if (more < 0)
++			return -1;
++		num_read += more;
++	}
+ 	if ((num_read < 1) || (num_read > 30)) {
+ 		sr_err("ERROR: Serial_w_resp failed (%d).", num_read);
+ 		return -1;
+@@ -101,7 +107,7 @@
+ 
+ 	/* In case we have left over transfer from the device, drain them.
+ 	 * These should not exist in normal operation */
+-	while ((num_read = serial_read_blocking(serial, buf, 2, 10)))
++	while ((num_read = serial_read_blocking(serial, buf, 2, 10)) > 0)
+ 		sr_dbg("swack drops 2 bytes %d %d", buf[0], buf[1]);
+ 
+ 	send_serial_str(serial, str);
+@@ -230,12 +236,12 @@
+ 	uint32_t slice_bytes;	/* Number of bytes that have legal slice values including RLE */
+ 
+ 	/* Only process legal data values for this mode which are 0x32-0x7F for RLE and 0x80 to 0xFF for data*/
+-	for (slice_bytes = 1; (slice_bytes < devc->bytes_avail)
+-		&& (devc->buffer[slice_bytes - 1] >= 0x30); slice_bytes++);
++	for (slice_bytes = 0; slice_bytes < devc->bytes_avail &&
++			devc->buffer[slice_bytes] >= 0x30; ++slice_bytes)
++		;
+ 
+ 	if (slice_bytes != devc->bytes_avail) {
+-		cbyte = devc->buffer[slice_bytes - 1];
+-		slice_bytes--;	/* Don't process the ending character */
++		cbyte = devc->buffer[slice_bytes];	/* Don't process the ending character */
+ 		if (cbyte == '$') {
+ 			sr_info("Data stream stops with cbyte %d char %c rdidx %d sbytes %d cnt %lu",
+ 				cbyte, cbyte, devc->ser_rdptr, slice_bytes, devc->byte_cnt);
+@@ -482,6 +488,10 @@
+ 			num_samples = num_slices;
+ 		}
+ 		if (num_samples > 0) {
++			if (devc->la8_marker_pending) {
++				std_session_send_df_trigger(sdi);
++				devc->la8_marker_pending = FALSE;
++			}
+ 			sr_spew("Process_group sending %lu post trig samples dsb %d",
+ 				num_samples, devc->dig_sample_bytes);
+ 			if (devc->num_d_channels) {
+@@ -775,6 +785,12 @@
+ 		}
+ 
+ 		for (i = 1; i < devc->wrptr; i++) {
++			if (devc->la8 && devc->buffer[i] == '!') {
++				sr_err("LA-8 capture interrupted during transfer");
++				devc->rxstate = RX_ABORT;
++				sdi->driver->dev_acquisition_stop(sdi);
++				return FALSE;
++			}
+ 			if (devc->buffer[i] == '+') {
+ 				devc->buffer[i] = 0;
+ 				uint64_t rxbytecnt;
+--- a/src/hardware/raspberrypi-pico/protocol.h
++++ b/src/hardware/raspberrypi-pico/protocol.h
+@@ -57,6 +57,8 @@
+ } rxstate_t;
+ 
+ struct dev_context {
++	gboolean la8;
++	gboolean la8_marker_pending;
+ 	/* Configuration Parameters
+ 	 * It is up to the user to understand sample rates and serial download speed
+ 	 * etc and do the right thing. i.e. don't expect continuous streaming

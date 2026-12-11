@@ -1,0 +1,705 @@
+{
+  "footprints": 68,
+  "fitted": 59,
+  "schematic_terminals": 250,
+  "tracks": 773,
+  "vias": 131,
+  "ground_vias": 50,
+  "layers": {
+    "B.Cu": {
+      "net": "GND",
+      "regions": 4,
+      "copper_mm2": 1231.99
+    },
+    "In1.Cu": {
+      "net": "GND",
+      "regions": 1,
+      "copper_mm2": 1391.51
+    },
+    "In2.Cu": {
+      "net": "+3V3",
+      "regions": 1,
+      "copper_mm2": 1282.59
+    }
+  },
+  "mounts": {
+    "H1": {
+      "nearest": "SW1",
+      "centre_to_courtyard_mm": 4.605
+    },
+    "H2": {
+      "nearest": "J2",
+      "centre_to_courtyard_mm": 3.899
+    },
+    "H3": {
+      "nearest": "J2",
+      "centre_to_courtyard_mm": 3.899
+    },
+    "H4": {
+      "nearest": "J3",
+      "centre_to_courtyard_mm": 4.335
+    }
+  },
+  "net_geometry": {
+    "+1V1": {
+      "planar_copper_mm": 36.735,
+      "by_layer_mm": {
+        "F.Cu": 3.885,
+        "B.Cu": 6.18,
+        "In2.Cu": 26.67
+      },
+      "vias": 4
+    },
+    "+3V3": {
+      "planar_copper_mm": 34.433,
+      "by_layer_mm": {
+        "F.Cu": 20.289,
+        "B.Cu": 14.144
+      },
+      "vias": 19
+    },
+    "/ACT": {
+      "planar_copper_mm": 31.862,
+      "by_layer_mm": {
+        "F.Cu": 31.862
+      },
+      "vias": 0
+    },
+    "/BUF_OE_N": {
+      "planar_copper_mm": 32.453,
+      "by_layer_mm": {
+        "F.Cu": 25.009,
+        "In2.Cu": 7.445
+      },
+      "vias": 2
+    },
+    "/FLASH_CLK": {
+      "planar_copper_mm": 10.703,
+      "by_layer_mm": {
+        "F.Cu": 10.703
+      },
+      "vias": 0
+    },
+    "/FLASH_CS": {
+      "planar_copper_mm": 28.408,
+      "by_layer_mm": {
+        "F.Cu": 28.408
+      },
+      "vias": 0
+    },
+    "/FLASH_IO0": {
+      "planar_copper_mm": 11.393,
+      "by_layer_mm": {
+        "F.Cu": 9.793,
+        "B.Cu": 1.6
+      },
+      "vias": 2
+    },
+    "/FLASH_IO1": {
+      "planar_copper_mm": 12.445,
+      "by_layer_mm": {
+        "F.Cu": 5.471,
+        "B.Cu": 6.975
+      },
+      "vias": 2
+    },
+    "/FLASH_IO2": {
+      "planar_copper_mm": 9.314,
+      "by_layer_mm": {
+        "F.Cu": 4.874,
+        "B.Cu": 4.439
+      },
+      "vias": 2
+    },
+    "/FLASH_IO3": {
+      "planar_copper_mm": 13.055,
+      "by_layer_mm": {
+        "F.Cu": 3.156,
+        "B.Cu": 9.899
+      },
+      "vias": 2
+    },
+    "/Probe inputs and protection/CAP0": {
+      "planar_copper_mm": 13.168,
+      "by_layer_mm": {
+        "F.Cu": 7.876,
+        "B.Cu": 5.292
+      },
+      "vias": 2
+    },
+    "/Probe inputs and protection/CAP1": {
+      "planar_copper_mm": 12.939,
+      "by_layer_mm": {
+        "F.Cu": 7.614,
+        "In2.Cu": 5.325
+      },
+      "vias": 2
+    },
+    "/Probe inputs and protection/CAP2": {
+      "planar_copper_mm": 5.462,
+      "by_layer_mm": {
+        "F.Cu": 3.962,
+        "B.Cu": 1.5
+      },
+      "vias": 2
+    },
+    "/Probe inputs and protection/CAP3": {
+      "planar_copper_mm": 4.876,
+      "by_layer_mm": {
+        "F.Cu": 4.876
+      },
+      "vias": 0
+    },
+    "/Probe inputs and protection/CAP4": {
+      "planar_copper_mm": 12.199,
+      "by_layer_mm": {
+        "F.Cu": 7.355,
+        "B.Cu": 4.844
+      },
+      "vias": 2
+    },
+    "/Probe inputs and protection/CAP5": {
+      "planar_copper_mm": 6.207,
+      "by_layer_mm": {
+        "F.Cu": 6.207
+      },
+      "vias": 0
+    },
+    "/Probe inputs and protection/CAP6": {
+      "planar_copper_mm": 7.176,
+      "by_layer_mm": {
+        "F.Cu": 3.929,
+        "B.Cu": 3.247
+      },
+      "vias": 2
+    },
+    "/Probe inputs and protection/CAP7": {
+      "planar_copper_mm": 9.168,
+      "by_layer_mm": {
+        "F.Cu": 4.452,
+        "In2.Cu": 4.716
+      },
+      "vias": 2
+    },
+    "/Probe inputs and protection/CH0": {
+      "planar_copper_mm": 10.458,
+      "by_layer_mm": {
+        "F.Cu": 0.676,
+        "B.Cu": 9.781
+      },
+      "vias": 1
+    },
+    "/Probe inputs and protection/CH1": {
+      "planar_copper_mm": 4.856,
+      "by_layer_mm": {
+        "F.Cu": 3.219,
+        "B.Cu": 1.636
+      },
+      "vias": 2
+    },
+    "/Probe inputs and protection/CH2": {
+      "planar_copper_mm": 6.993,
+      "by_layer_mm": {
+        "F.Cu": 0.891,
+        "B.Cu": 6.103
+      },
+      "vias": 1
+    },
+    "/Probe inputs and protection/CH3": {
+      "planar_copper_mm": 17.71,
+      "by_layer_mm": {
+        "F.Cu": 14.7,
+        "B.Cu": 3.009
+      },
+      "vias": 2
+    },
+    "/Probe inputs and protection/CH4": {
+      "planar_copper_mm": 12.666,
+      "by_layer_mm": {
+        "F.Cu": 5.182,
+        "B.Cu": 7.484
+      },
+      "vias": 0
+    },
+    "/Probe inputs and protection/CH5": {
+      "planar_copper_mm": 5.823,
+      "by_layer_mm": {
+        "F.Cu": 0.98,
+        "B.Cu": 4.844
+      },
+      "vias": 1
+    },
+    "/Probe inputs and protection/CH6": {
+      "planar_copper_mm": 5.79,
+      "by_layer_mm": {
+        "F.Cu": 0.746,
+        "B.Cu": 5.044
+      },
+      "vias": 1
+    },
+    "/Probe inputs and protection/CH7": {
+      "planar_copper_mm": 14.253,
+      "by_layer_mm": {
+        "F.Cu": 4.267,
+        "B.Cu": 9.986
+      },
+      "vias": 1
+    },
+    "/Probe inputs and protection/IN0": {
+      "planar_copper_mm": 7.189,
+      "by_layer_mm": {
+        "F.Cu": 5.264,
+        "B.Cu": 1.925
+      },
+      "vias": 2
+    },
+    "/Probe inputs and protection/IN1": {
+      "planar_copper_mm": 9.041,
+      "by_layer_mm": {
+        "F.Cu": 3.311,
+        "B.Cu": 5.73
+      },
+      "vias": 2
+    },
+    "/Probe inputs and protection/IN2": {
+      "planar_copper_mm": 7.332,
+      "by_layer_mm": {
+        "F.Cu": 2.402,
+        "B.Cu": 4.93
+      },
+      "vias": 2
+    },
+    "/Probe inputs and protection/IN3": {
+      "planar_copper_mm": 11.971,
+      "by_layer_mm": {
+        "F.Cu": 2.402,
+        "B.Cu": 9.569
+      },
+      "vias": 2
+    },
+    "/Probe inputs and protection/IN4": {
+      "planar_copper_mm": 10.727,
+      "by_layer_mm": {
+        "F.Cu": 2.921,
+        "B.Cu": 7.806
+      },
+      "vias": 2
+    },
+    "/Probe inputs and protection/IN5": {
+      "planar_copper_mm": 9.839,
+      "by_layer_mm": {
+        "F.Cu": 2.441,
+        "B.Cu": 7.398
+      },
+      "vias": 2
+    },
+    "/Probe inputs and protection/IN6": {
+      "planar_copper_mm": 8.507,
+      "by_layer_mm": {
+        "F.Cu": 5.4,
+        "B.Cu": 3.107
+      },
+      "vias": 2
+    },
+    "/Probe inputs and protection/IN7": {
+      "planar_copper_mm": 18.566,
+      "by_layer_mm": {
+        "F.Cu": 7.242,
+        "B.Cu": 11.324
+      },
+      "vias": 2
+    },
+    "/RUN": {
+      "planar_copper_mm": 45.264,
+      "by_layer_mm": {
+        "F.Cu": 8.887,
+        "B.Cu": 36.377
+      },
+      "vias": 1
+    },
+    "/SWCLK": {
+      "planar_copper_mm": 19.461,
+      "by_layer_mm": {
+        "F.Cu": 7.037,
+        "B.Cu": 12.423
+      },
+      "vias": 3
+    },
+    "/SWDIO": {
+      "planar_copper_mm": 22.281,
+      "by_layer_mm": {
+        "F.Cu": 2.505,
+        "B.Cu": 19.775
+      },
+      "vias": 1
+    },
+    "/USB-C and 3.3 V supply/CC1": {
+      "planar_copper_mm": 11.651,
+      "by_layer_mm": {
+        "F.Cu": 3.04,
+        "B.Cu": 8.611
+      },
+      "vias": 3
+    },
+    "/USB-C and 3.3 V supply/CC2": {
+      "planar_copper_mm": 14.548,
+      "by_layer_mm": {
+        "F.Cu": 14.548
+      },
+      "vias": 0
+    },
+    "/USB-C and 3.3 V supply/USB_MCU_N": {
+      "planar_copper_mm": 1.85,
+      "by_layer_mm": {
+        "F.Cu": 1.85
+      },
+      "vias": 0
+    },
+    "/USB-C and 3.3 V supply/USB_MCU_P": {
+      "planar_copper_mm": 1.85,
+      "by_layer_mm": {
+        "F.Cu": 1.85
+      },
+      "vias": 0
+    },
+    "/USB-C and 3.3 V supply/USB_N": {
+      "planar_copper_mm": 21.937,
+      "by_layer_mm": {
+        "F.Cu": 20.09,
+        "B.Cu": 1.847
+      },
+      "vias": 1
+    },
+    "/USB-C and 3.3 V supply/USB_P": {
+      "planar_copper_mm": 21.899,
+      "by_layer_mm": {
+        "F.Cu": 20.197,
+        "B.Cu": 1.702
+      },
+      "vias": 0
+    },
+    "/XIN": {
+      "planar_copper_mm": 4.67,
+      "by_layer_mm": {
+        "F.Cu": 4.67
+      },
+      "vias": 0
+    },
+    "/XOUT": {
+      "planar_copper_mm": 4.516,
+      "by_layer_mm": {
+        "F.Cu": 4.516
+      },
+      "vias": 0
+    },
+    "GND": {
+      "planar_copper_mm": 37.481,
+      "by_layer_mm": {
+        "F.Cu": 13.367,
+        "B.Cu": 24.114
+      },
+      "vias": 50
+    },
+    "Net-(C18-Pad1)": {
+      "planar_copper_mm": 5.3,
+      "by_layer_mm": {
+        "F.Cu": 5.3
+      },
+      "vias": 0
+    },
+    "Net-(D4-A)": {
+      "planar_copper_mm": 2.158,
+      "by_layer_mm": {
+        "F.Cu": 2.158
+      },
+      "vias": 0
+    },
+    "Net-(D5-A)": {
+      "planar_copper_mm": 2.158,
+      "by_layer_mm": {
+        "F.Cu": 2.158
+      },
+      "vias": 0
+    },
+    "Net-(R22-Pad2)": {
+      "planar_copper_mm": 32.57,
+      "by_layer_mm": {
+        "F.Cu": 12.391,
+        "B.Cu": 20.178
+      },
+      "vias": 1
+    },
+    "VBUS": {
+      "planar_copper_mm": 21.874,
+      "by_layer_mm": {
+        "F.Cu": 14.385,
+        "B.Cu": 7.489
+      },
+      "vias": 1
+    }
+  },
+  "esd_ground": {
+    "D1": 0.7,
+    "D2": 0.757,
+    "D3": 0.7
+  },
+  "usb_L2_projection": {
+    "/USB-C and 3.3 V supply/USB_MCU_N": {
+      "total_F_mm": 1.85,
+      "outside_GND_mm": 0.0
+    },
+    "/USB-C and 3.3 V supply/USB_MCU_P": {
+      "total_F_mm": 1.85,
+      "outside_GND_mm": 0.0
+    },
+    "/USB-C and 3.3 V supply/USB_N": {
+      "total_F_mm": 20.09,
+      "outside_GND_mm": 1.676
+    },
+    "/USB-C and 3.3 V supply/USB_P": {
+      "total_F_mm": 20.197,
+      "outside_GND_mm": 0.56
+    }
+  },
+  "input_parallel_screen": {
+    "overlap_mm": 2.546,
+    "first": "/Probe inputs and protection/IN7",
+    "second": "/Probe inputs and protection/IN4",
+    "layer": "B.Cu",
+    "centre_spacing_mm": 0.389,
+    "threshold_mm": 0.5
+  },
+  "H2_to_D5_courtyard_mm": 5.575,
+  "paths": {
+    "usb": {
+      "AP": {
+        "planar_mm": 19.307,
+        "layer_changes": 0
+      },
+      "BP": {
+        "planar_mm": 21.009,
+        "layer_changes": 0
+      },
+      "MCU_P": {
+        "planar_mm": 1.85,
+        "layer_changes": 0
+      },
+      "AN": {
+        "planar_mm": 19.345,
+        "layer_changes": 1
+      },
+      "BN": {
+        "planar_mm": 21.047,
+        "layer_changes": 1
+      },
+      "MCU_N": {
+        "planar_mm": 1.85,
+        "layer_changes": 0
+      }
+    },
+    "qspi": {
+      "/FLASH_IO3": {
+        "planar_mm": 13.055,
+        "layer_changes": 2
+      },
+      "/FLASH_CLK": {
+        "planar_mm": 10.703,
+        "layer_changes": 0
+      },
+      "/FLASH_IO0": {
+        "planar_mm": 11.368,
+        "layer_changes": 2
+      },
+      "/FLASH_IO2": {
+        "planar_mm": 9.282,
+        "layer_changes": 2
+      },
+      "/FLASH_IO1": {
+        "planar_mm": 9.689,
+        "layer_changes": 2
+      },
+      "/FLASH_CS": {
+        "planar_mm": 23.033,
+        "layer_changes": 0
+      }
+    },
+    "bypass": {
+      "U1.44 to C3.1": {
+        "planar_mm": 2.303,
+        "layer_changes": 1
+      },
+      "U1.45 to C4.1": {
+        "planar_mm": 2.227,
+        "layer_changes": 1
+      },
+      "U1.1 to C5.1": {
+        "planar_mm": 1.59,
+        "layer_changes": 1
+      },
+      "U1.10 to C6.1": {
+        "planar_mm": 2.065,
+        "layer_changes": 1
+      },
+      "U1.22 to C7.1": {
+        "planar_mm": 1.724,
+        "layer_changes": 1
+      },
+      "U1.33 to C8.1": {
+        "planar_mm": 1.69,
+        "layer_changes": 1
+      },
+      "U1.42 to C9.1": {
+        "planar_mm": 1.319,
+        "layer_changes": 1
+      },
+      "U1.49 to C10.1": {
+        "planar_mm": 1.718,
+        "layer_changes": 1
+      },
+      "U1.48 to C11.1": {
+        "planar_mm": 2.347,
+        "layer_changes": 1
+      },
+      "U1.43 to C12.1": {
+        "planar_mm": 1.602,
+        "layer_changes": 1
+      },
+      "U1.23 to C13.1": {
+        "planar_mm": 1.437,
+        "layer_changes": 1
+      },
+      "U1.50 to C14.1": {
+        "planar_mm": 3.13,
+        "layer_changes": 1
+      }
+    },
+    "esd": {
+      "D1": {
+        "planar_mm": 0.7,
+        "layer_changes": 0
+      },
+      "D2": {
+        "planar_mm": 0.791,
+        "layer_changes": 0
+      },
+      "D3": {
+        "planar_mm": 0.7,
+        "layer_changes": 0
+      }
+    },
+    "channels": {
+      "0": [
+        {
+          "planar_mm": 10.451,
+          "layer_changes": 1
+        },
+        {
+          "planar_mm": 7.164,
+          "layer_changes": 2
+        },
+        {
+          "planar_mm": 13.168,
+          "layer_changes": 2
+        }
+      ],
+      "1": [
+        {
+          "planar_mm": 4.856,
+          "layer_changes": 2
+        },
+        {
+          "planar_mm": 9.009,
+          "layer_changes": 2
+        },
+        {
+          "planar_mm": 10.214,
+          "layer_changes": 2
+        }
+      ],
+      "2": [
+        {
+          "planar_mm": 6.993,
+          "layer_changes": 1
+        },
+        {
+          "planar_mm": 7.305,
+          "layer_changes": 2
+        },
+        {
+          "planar_mm": 5.462,
+          "layer_changes": 2
+        }
+      ],
+      "3": [
+        {
+          "planar_mm": 17.71,
+          "layer_changes": 2
+        },
+        {
+          "planar_mm": 11.869,
+          "layer_changes": 2
+        },
+        {
+          "planar_mm": 4.876,
+          "layer_changes": 0
+        }
+      ],
+      "4": [
+        {
+          "planar_mm": 5.182,
+          "layer_changes": 0
+        },
+        {
+          "planar_mm": 10.695,
+          "layer_changes": 2
+        },
+        {
+          "planar_mm": 9.474,
+          "layer_changes": 2
+        }
+      ],
+      "5": [
+        {
+          "planar_mm": 5.806,
+          "layer_changes": 1
+        },
+        {
+          "planar_mm": 9.814,
+          "layer_changes": 2
+        },
+        {
+          "planar_mm": 6.207,
+          "layer_changes": 0
+        }
+      ],
+      "6": [
+        {
+          "planar_mm": 5.789,
+          "layer_changes": 1
+        },
+        {
+          "planar_mm": 8.425,
+          "layer_changes": 2
+        },
+        {
+          "planar_mm": 7.176,
+          "layer_changes": 2
+        }
+      ],
+      "7": [
+        {
+          "planar_mm": 13.353,
+          "layer_changes": 1
+        },
+        {
+          "planar_mm": 18.539,
+          "layer_changes": 2
+        },
+        {
+          "planar_mm": 9.168,
+          "layer_changes": 2
+        }
+      ]
+    }
+  }
+}

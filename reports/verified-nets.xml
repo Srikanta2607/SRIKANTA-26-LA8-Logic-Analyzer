@@ -1,0 +1,408 @@
+<?xml version='1.0' encoding='utf-8'?>
+<export><nets>
+    <net code="1" name="+1V1" class="Supply,Default">
+      <node ref="C13" pin="1" pintype="passive" />
+      <node ref="C14" pin="1" pintype="passive" />
+      <node ref="C4" pin="1" pintype="passive" />
+      <node ref="TP3" pin="1" pinfunction="1_1" pintype="passive" />
+      <node ref="U1" pin="23" pinfunction="DVDD_23" pintype="power_in" />
+      <node ref="U1" pin="45" pinfunction="VREG_VOUT_45" pintype="power_out" />
+      <node ref="U1" pin="50" pinfunction="DVDD_50" pintype="passive" />
+    </net>
+    <net code="2" name="+3V3" class="Supply,Default">
+      <node ref="C10" pin="1" pintype="passive" />
+      <node ref="C11" pin="1" pintype="passive" />
+      <node ref="C12" pin="1" pintype="passive" />
+      <node ref="C15" pin="1" pintype="passive" />
+      <node ref="C16" pin="1" pintype="passive" />
+      <node ref="C2" pin="1" pintype="passive" />
+      <node ref="C3" pin="1" pintype="passive" />
+      <node ref="C5" pin="1" pintype="passive" />
+      <node ref="C6" pin="1" pintype="passive" />
+      <node ref="C7" pin="1" pintype="passive" />
+      <node ref="C8" pin="1" pintype="passive" />
+      <node ref="C9" pin="1" pintype="passive" />
+      <node ref="J3" pin="1" pinfunction="Pin_1_1" pintype="passive" />
+      <node ref="R21" pin="1" pintype="passive" />
+      <node ref="R24" pin="1" pintype="passive" />
+      <node ref="R26" pin="1" pintype="passive" />
+      <node ref="TP2" pin="1" pinfunction="1_1" pintype="passive" />
+      <node ref="U1" pin="1" pinfunction="IOVDD_1" pintype="power_in" />
+      <node ref="U1" pin="10" pinfunction="IOVDD_10" pintype="passive" />
+      <node ref="U1" pin="22" pinfunction="IOVDD_22" pintype="passive" />
+      <node ref="U1" pin="33" pinfunction="IOVDD_33" pintype="passive" />
+      <node ref="U1" pin="42" pinfunction="IOVDD_42" pintype="passive" />
+      <node ref="U1" pin="43" pinfunction="ADC_AVDD_43" pintype="power_in" />
+      <node ref="U1" pin="44" pinfunction="VREG_VIN_44" pintype="power_in" />
+      <node ref="U1" pin="48" pinfunction="USB_VDD_48" pintype="power_in" />
+      <node ref="U1" pin="49" pinfunction="IOVDD_49" pintype="passive" />
+      <node ref="U2" pin="8" pinfunction="VCC_8" pintype="power_in" />
+      <node ref="U3" pin="5" pinfunction="OUT_5" pintype="power_out" />
+      <node ref="U4" pin="20" pinfunction="VCC_20" pintype="power_in" />
+    </net>
+    <net code="3" name="/ACT" class="Default">
+      <node ref="R25" pin="1" pintype="passive" />
+      <node ref="U1" pin="37" pinfunction="GPIO25_37" pintype="bidirectional" />
+    </net>
+    <net code="4" name="/BUF_OE_N" class="Default">
+      <node ref="R26" pin="2" pintype="passive" />
+      <node ref="U1" pin="35" pinfunction="GPIO23_35" pintype="bidirectional" />
+      <node ref="U4" pin="1" pinfunction="1OE_1" pintype="input" />
+      <node ref="U4" pin="19" pinfunction="2OE_19" pintype="input" />
+    </net>
+    <net code="5" name="/FLASH_CLK" class="QSPI,Default">
+      <node ref="U1" pin="52" pinfunction="QSPI_SCLK_52" pintype="output" />
+      <node ref="U2" pin="6" pinfunction="CLK_6" pintype="input" />
+    </net>
+    <net code="6" name="/FLASH_CS" class="QSPI,Default">
+      <node ref="R21" pin="2" pintype="passive" />
+      <node ref="R22" pin="1" pintype="passive" />
+      <node ref="U1" pin="56" pinfunction="~{QSPI_SS}_56" pintype="output" />
+      <node ref="U2" pin="1" pinfunction="~{CS}_1" pintype="input" />
+    </net>
+    <net code="7" name="/FLASH_IO0" class="QSPI,Default">
+      <node ref="U1" pin="53" pinfunction="QSPI_SD0_53" pintype="bidirectional" />
+      <node ref="U2" pin="5" pinfunction="DI/IO_{0}_5" pintype="bidirectional" />
+    </net>
+    <net code="8" name="/FLASH_IO1" class="QSPI,Default">
+      <node ref="U1" pin="55" pinfunction="QSPI_SD1_55" pintype="bidirectional" />
+      <node ref="U2" pin="2" pinfunction="DO/IO_{1}_2" pintype="bidirectional" />
+    </net>
+    <net code="9" name="/FLASH_IO2" class="QSPI,Default">
+      <node ref="U1" pin="54" pinfunction="QSPI_SD2_54" pintype="bidirectional" />
+      <node ref="U2" pin="3" pinfunction="~{WP}/IO_{2}_3" pintype="bidirectional" />
+    </net>
+    <net code="10" name="/FLASH_IO3" class="QSPI,Default">
+      <node ref="U1" pin="51" pinfunction="QSPI_SD3_51" pintype="bidirectional" />
+      <node ref="U2" pin="7" pinfunction="~{HOLD}/~{RESET}/IO_{3}_7" pintype="bidirectional" />
+    </net>
+    <net code="11" name="/Probe inputs and protection/CAP0" class="Default">
+      <node ref="U1" pin="4" pinfunction="GPIO2_4" pintype="bidirectional" />
+      <node ref="U4" pin="18" pinfunction="1Y1_18" pintype="tri_state" />
+    </net>
+    <net code="12" name="/Probe inputs and protection/CAP1" class="Default">
+      <node ref="U1" pin="5" pinfunction="GPIO3_5" pintype="bidirectional" />
+      <node ref="U4" pin="16" pinfunction="1Y2_16" pintype="tri_state" />
+    </net>
+    <net code="13" name="/Probe inputs and protection/CAP2" class="Default">
+      <node ref="U1" pin="6" pinfunction="GPIO4_6" pintype="bidirectional" />
+      <node ref="U4" pin="14" pinfunction="1Y3_14" pintype="tri_state" />
+    </net>
+    <net code="14" name="/Probe inputs and protection/CAP3" class="Default">
+      <node ref="U1" pin="7" pinfunction="GPIO5_7" pintype="bidirectional" />
+      <node ref="U4" pin="12" pinfunction="1Y4_12" pintype="tri_state" />
+    </net>
+    <net code="15" name="/Probe inputs and protection/CAP4" class="Default">
+      <node ref="U1" pin="8" pinfunction="GPIO6_8" pintype="bidirectional" />
+      <node ref="U4" pin="9" pinfunction="2Y1_9" pintype="tri_state" />
+    </net>
+    <net code="16" name="/Probe inputs and protection/CAP5" class="Default">
+      <node ref="U1" pin="9" pinfunction="GPIO7_9" pintype="bidirectional" />
+      <node ref="U4" pin="7" pinfunction="2Y2_7" pintype="tri_state" />
+    </net>
+    <net code="17" name="/Probe inputs and protection/CAP6" class="Default">
+      <node ref="U1" pin="11" pinfunction="GPIO8_11" pintype="bidirectional" />
+      <node ref="U4" pin="5" pinfunction="2Y3_5" pintype="tri_state" />
+    </net>
+    <net code="18" name="/Probe inputs and protection/CAP7" class="Default">
+      <node ref="U1" pin="12" pinfunction="GPIO9_12" pintype="bidirectional" />
+      <node ref="U4" pin="3" pinfunction="2Y4_3" pintype="tri_state" />
+    </net>
+    <net code="19" name="/Probe inputs and protection/CH0" class="Default">
+      <node ref="D1" pin="1" pinfunction="D1+_1" pintype="passive" />
+      <node ref="J2" pin="1" pinfunction="Pin_1_1" pintype="passive" />
+      <node ref="R1" pin="1" pintype="passive" />
+    </net>
+    <net code="20" name="/Probe inputs and protection/CH1" class="Default">
+      <node ref="D1" pin="6" pinfunction="D1-_6" pintype="passive" />
+      <node ref="J2" pin="3" pinfunction="Pin_3_3" pintype="passive" />
+      <node ref="R2" pin="1" pintype="passive" />
+    </net>
+    <net code="21" name="/Probe inputs and protection/CH2" class="Default">
+      <node ref="D1" pin="3" pinfunction="D2+_3" pintype="passive" />
+      <node ref="J2" pin="5" pinfunction="Pin_5_5" pintype="passive" />
+      <node ref="R3" pin="1" pintype="passive" />
+    </net>
+    <net code="22" name="/Probe inputs and protection/CH3" class="Default">
+      <node ref="D1" pin="4" pinfunction="D2-_4" pintype="passive" />
+      <node ref="J2" pin="7" pinfunction="Pin_7_7" pintype="passive" />
+      <node ref="R4" pin="1" pintype="passive" />
+    </net>
+    <net code="23" name="/Probe inputs and protection/CH4" class="Default">
+      <node ref="D2" pin="1" pinfunction="D1+_1" pintype="passive" />
+      <node ref="J2" pin="9" pinfunction="Pin_9_9" pintype="passive" />
+      <node ref="R5" pin="1" pintype="passive" />
+    </net>
+    <net code="24" name="/Probe inputs and protection/CH5" class="Default">
+      <node ref="D2" pin="6" pinfunction="D1-_6" pintype="passive" />
+      <node ref="J2" pin="11" pinfunction="Pin_11_11" pintype="passive" />
+      <node ref="R6" pin="1" pintype="passive" />
+    </net>
+    <net code="25" name="/Probe inputs and protection/CH6" class="Default">
+      <node ref="D2" pin="3" pinfunction="D2+_3" pintype="passive" />
+      <node ref="J2" pin="13" pinfunction="Pin_13_13" pintype="passive" />
+      <node ref="R7" pin="1" pintype="passive" />
+    </net>
+    <net code="26" name="/Probe inputs and protection/CH7" class="Default">
+      <node ref="D2" pin="4" pinfunction="D2-_4" pintype="passive" />
+      <node ref="J2" pin="15" pinfunction="Pin_15_15" pintype="passive" />
+      <node ref="R8" pin="1" pintype="passive" />
+    </net>
+    <net code="27" name="/Probe inputs and protection/IN0" class="Default">
+      <node ref="R1" pin="2" pintype="passive" />
+      <node ref="R9" pin="1" pintype="passive" />
+      <node ref="U4" pin="2" pinfunction="1A1_2" pintype="input" />
+    </net>
+    <net code="28" name="/Probe inputs and protection/IN1" class="Default">
+      <node ref="R10" pin="1" pintype="passive" />
+      <node ref="R2" pin="2" pintype="passive" />
+      <node ref="U4" pin="4" pinfunction="1A2_4" pintype="input" />
+    </net>
+    <net code="29" name="/Probe inputs and protection/IN2" class="Default">
+      <node ref="R11" pin="1" pintype="passive" />
+      <node ref="R3" pin="2" pintype="passive" />
+      <node ref="U4" pin="6" pinfunction="1A3_6" pintype="input" />
+    </net>
+    <net code="30" name="/Probe inputs and protection/IN3" class="Default">
+      <node ref="R12" pin="1" pintype="passive" />
+      <node ref="R4" pin="2" pintype="passive" />
+      <node ref="U4" pin="8" pinfunction="1A4_8" pintype="input" />
+    </net>
+    <net code="31" name="/Probe inputs and protection/IN4" class="Default">
+      <node ref="R13" pin="1" pintype="passive" />
+      <node ref="R5" pin="2" pintype="passive" />
+      <node ref="U4" pin="11" pinfunction="2A1_11" pintype="input" />
+    </net>
+    <net code="32" name="/Probe inputs and protection/IN5" class="Default">
+      <node ref="R14" pin="1" pintype="passive" />
+      <node ref="R6" pin="2" pintype="passive" />
+      <node ref="U4" pin="13" pinfunction="2A2_13" pintype="input" />
+    </net>
+    <net code="33" name="/Probe inputs and protection/IN6" class="Default">
+      <node ref="R15" pin="1" pintype="passive" />
+      <node ref="R7" pin="2" pintype="passive" />
+      <node ref="U4" pin="15" pinfunction="2A3_15" pintype="input" />
+    </net>
+    <net code="34" name="/Probe inputs and protection/IN7" class="Default">
+      <node ref="R16" pin="1" pintype="passive" />
+      <node ref="R8" pin="2" pintype="passive" />
+      <node ref="U4" pin="17" pinfunction="2A4_17" pintype="input" />
+    </net>
+    <net code="35" name="/RUN" class="Default">
+      <node ref="SW2" pin="1" pinfunction="1_1" pintype="passive" />
+      <node ref="TP4" pin="1" pinfunction="1_1" pintype="passive" />
+      <node ref="U1" pin="26" pinfunction="RUN_26" pintype="input" />
+    </net>
+    <net code="36" name="/SWCLK" class="Default">
+      <node ref="J3" pin="4" pinfunction="Pin_4_4" pintype="passive" />
+      <node ref="U1" pin="24" pinfunction="SWCLK_24" pintype="input" />
+    </net>
+    <net code="37" name="/SWDIO" class="Default">
+      <node ref="J3" pin="2" pinfunction="Pin_2_2" pintype="passive" />
+      <node ref="U1" pin="25" pinfunction="SWDIO_25" pintype="bidirectional" />
+    </net>
+    <net code="38" name="/USB-C and 3.3 V supply/CC1" class="Default">
+      <node ref="D3" pin="3" pinfunction="D2+_3" pintype="passive" />
+      <node ref="J1" pin="A5" pinfunction="CC1_A5" pintype="bidirectional" />
+      <node ref="R17" pin="1" pintype="passive" />
+    </net>
+    <net code="39" name="/USB-C and 3.3 V supply/CC2" class="Default">
+      <node ref="D3" pin="4" pinfunction="D2-_4" pintype="passive" />
+      <node ref="J1" pin="B5" pinfunction="CC2_B5" pintype="bidirectional" />
+      <node ref="R18" pin="1" pintype="passive" />
+    </net>
+    <net code="40" name="/USB-C and 3.3 V supply/USB_MCU_N" class="USB_FS,Default">
+      <node ref="R19" pin="2" pintype="passive" />
+      <node ref="U1" pin="46" pinfunction="USB_DM_46" pintype="bidirectional" />
+    </net>
+    <net code="41" name="/USB-C and 3.3 V supply/USB_MCU_P" class="USB_FS,Default">
+      <node ref="R20" pin="2" pintype="passive" />
+      <node ref="U1" pin="47" pinfunction="USB_DP_47" pintype="bidirectional" />
+    </net>
+    <net code="42" name="/USB-C and 3.3 V supply/USB_N" class="USB_FS,Default">
+      <node ref="D3" pin="6" pinfunction="D1-_6" pintype="passive" />
+      <node ref="J1" pin="A7" pinfunction="D-_A7" pintype="bidirectional" />
+      <node ref="J1" pin="B7" pinfunction="D-_B7" pintype="bidirectional" />
+      <node ref="R19" pin="1" pintype="passive" />
+    </net>
+    <net code="43" name="/USB-C and 3.3 V supply/USB_P" class="USB_FS,Default">
+      <node ref="D3" pin="1" pinfunction="D1+_1" pintype="passive" />
+      <node ref="J1" pin="A6" pinfunction="D+_A6" pintype="bidirectional" />
+      <node ref="J1" pin="B6" pinfunction="D+_B6" pintype="bidirectional" />
+      <node ref="R20" pin="1" pintype="passive" />
+    </net>
+    <net code="44" name="/XIN" class="Crystal,Default">
+      <node ref="C17" pin="1" pintype="passive" />
+      <node ref="U1" pin="20" pinfunction="XIN_20" pintype="input" />
+      <node ref="X1" pin="1" pinfunction="1_1" pintype="passive" />
+    </net>
+    <net code="45" name="/XOUT" class="Crystal,Default">
+      <node ref="R23" pin="2" pintype="passive" />
+      <node ref="U1" pin="21" pinfunction="XOUT_21" pintype="output" />
+    </net>
+    <net code="46" name="GND" class="Default">
+      <node ref="C1" pin="2" pintype="passive" />
+      <node ref="C10" pin="2" pintype="passive" />
+      <node ref="C11" pin="2" pintype="passive" />
+      <node ref="C12" pin="2" pintype="passive" />
+      <node ref="C13" pin="2" pintype="passive" />
+      <node ref="C14" pin="2" pintype="passive" />
+      <node ref="C15" pin="2" pintype="passive" />
+      <node ref="C16" pin="2" pintype="passive" />
+      <node ref="C17" pin="2" pintype="passive" />
+      <node ref="C18" pin="2" pintype="passive" />
+      <node ref="C2" pin="2" pintype="passive" />
+      <node ref="C3" pin="2" pintype="passive" />
+      <node ref="C4" pin="2" pintype="passive" />
+      <node ref="C5" pin="2" pintype="passive" />
+      <node ref="C6" pin="2" pintype="passive" />
+      <node ref="C7" pin="2" pintype="passive" />
+      <node ref="C8" pin="2" pintype="passive" />
+      <node ref="C9" pin="2" pintype="passive" />
+      <node ref="D1" pin="2" pinfunction="GND_2" pintype="power_in" />
+      <node ref="D2" pin="2" pinfunction="GND_2" pintype="power_in" />
+      <node ref="D3" pin="2" pinfunction="GND_2" pintype="power_in" />
+      <node ref="D4" pin="1" pinfunction="K_1" pintype="passive" />
+      <node ref="D5" pin="1" pinfunction="K_1" pintype="passive" />
+      <node ref="J1" pin="A1" pinfunction="GND_A1" pintype="passive" />
+      <node ref="J1" pin="A12" pinfunction="GND_A12" pintype="passive" />
+      <node ref="J1" pin="B1" pinfunction="GND_B1" pintype="passive" />
+      <node ref="J1" pin="B12" pinfunction="GND_B12" pintype="passive" />
+      <node ref="J1" pin="SH" pinfunction="SHIELD_SH" pintype="passive" />
+      <node ref="J2" pin="10" pinfunction="Pin_10_10" pintype="passive" />
+      <node ref="J2" pin="12" pinfunction="Pin_12_12" pintype="passive" />
+      <node ref="J2" pin="14" pinfunction="Pin_14_14" pintype="passive" />
+      <node ref="J2" pin="16" pinfunction="Pin_16_16" pintype="passive" />
+      <node ref="J2" pin="2" pinfunction="Pin_2_2" pintype="passive" />
+      <node ref="J2" pin="4" pinfunction="Pin_4_4" pintype="passive" />
+      <node ref="J2" pin="6" pinfunction="Pin_6_6" pintype="passive" />
+      <node ref="J2" pin="8" pinfunction="Pin_8_8" pintype="passive" />
+      <node ref="J3" pin="3" pinfunction="Pin_3_3" pintype="passive" />
+      <node ref="R10" pin="2" pintype="passive" />
+      <node ref="R11" pin="2" pintype="passive" />
+      <node ref="R12" pin="2" pintype="passive" />
+      <node ref="R13" pin="2" pintype="passive" />
+      <node ref="R14" pin="2" pintype="passive" />
+      <node ref="R15" pin="2" pintype="passive" />
+      <node ref="R16" pin="2" pintype="passive" />
+      <node ref="R17" pin="2" pintype="passive" />
+      <node ref="R18" pin="2" pintype="passive" />
+      <node ref="R9" pin="2" pintype="passive" />
+      <node ref="SW1" pin="2" pinfunction="2_2" pintype="passive" />
+      <node ref="SW2" pin="2" pinfunction="2_2" pintype="passive" />
+      <node ref="TP5" pin="1" pinfunction="1_1" pintype="passive" />
+      <node ref="U1" pin="19" pinfunction="TESTEN_19" pintype="input" />
+      <node ref="U1" pin="57" pinfunction="GND_57" pintype="power_in" />
+      <node ref="U2" pin="4" pinfunction="GND_4" pintype="power_in" />
+      <node ref="U3" pin="2" pinfunction="GND_2" pintype="power_in" />
+      <node ref="U4" pin="10" pinfunction="GND_10" pintype="power_in" />
+      <node ref="X1" pin="2" pinfunction="G_2" pintype="passive" />
+      <node ref="X1" pin="4" pinfunction="G_4" pintype="passive" />
+    </net>
+    <net code="47" name="Net-(C18-Pad1)" class="Crystal,Default">
+      <node ref="C18" pin="1" pintype="passive" />
+      <node ref="R23" pin="1" pintype="passive" />
+      <node ref="X1" pin="3" pinfunction="3_3" pintype="passive" />
+    </net>
+    <net code="48" name="Net-(D4-A)" class="Default">
+      <node ref="D4" pin="2" pinfunction="A_2" pintype="passive" />
+      <node ref="R24" pin="2" pintype="passive" />
+    </net>
+    <net code="49" name="Net-(D5-A)" class="Default">
+      <node ref="D5" pin="2" pinfunction="A_2" pintype="passive" />
+      <node ref="R25" pin="2" pintype="passive" />
+    </net>
+    <net code="50" name="Net-(R22-Pad2)" class="Default">
+      <node ref="R22" pin="2" pintype="passive" />
+      <node ref="SW1" pin="1" pinfunction="1_1" pintype="passive" />
+    </net>
+    <net code="51" name="VBUS" class="Supply,Default">
+      <node ref="C1" pin="1" pintype="passive" />
+      <node ref="J1" pin="A4" pinfunction="VBUS_A4" pintype="passive" />
+      <node ref="J1" pin="A9" pinfunction="VBUS_A9" pintype="passive" />
+      <node ref="J1" pin="B4" pinfunction="VBUS_B4" pintype="passive" />
+      <node ref="J1" pin="B9" pinfunction="VBUS_B9" pintype="passive" />
+      <node ref="TP1" pin="1" pinfunction="1_1" pintype="passive" />
+      <node ref="U3" pin="1" pinfunction="IN_1" pintype="power_in" />
+      <node ref="U3" pin="3" pinfunction="EN_3" pintype="input" />
+    </net>
+    <net code="52" name="unconnected-(D1-NC-Pad5)" class="Default">
+      <node ref="D1" pin="5" pinfunction="NC_5" pintype="no_connect" />
+    </net>
+    <net code="53" name="unconnected-(D2-NC-Pad5)" class="Default">
+      <node ref="D2" pin="5" pinfunction="NC_5" pintype="no_connect" />
+    </net>
+    <net code="54" name="unconnected-(D3-NC-Pad5)" class="Default">
+      <node ref="D3" pin="5" pinfunction="NC_5" pintype="no_connect" />
+    </net>
+    <net code="55" name="unconnected-(J1-SBU1-PadA8)" class="Default">
+      <node ref="J1" pin="A8" pinfunction="SBU1_A8" pintype="bidirectional+no_connect" />
+    </net>
+    <net code="56" name="unconnected-(J1-SBU2-PadB8)" class="Default">
+      <node ref="J1" pin="B8" pinfunction="SBU2_B8" pintype="bidirectional+no_connect" />
+    </net>
+    <net code="57" name="unconnected-(U1-GPIO0-Pad2)" class="Default">
+      <node ref="U1" pin="2" pinfunction="GPIO0_2" pintype="bidirectional+no_connect" />
+    </net>
+    <net code="58" name="unconnected-(U1-GPIO1-Pad3)" class="Default">
+      <node ref="U1" pin="3" pinfunction="GPIO1_3" pintype="bidirectional+no_connect" />
+    </net>
+    <net code="59" name="unconnected-(U1-GPIO10-Pad13)" class="Default">
+      <node ref="U1" pin="13" pinfunction="GPIO10_13" pintype="bidirectional+no_connect" />
+    </net>
+    <net code="60" name="unconnected-(U1-GPIO11-Pad14)" class="Default">
+      <node ref="U1" pin="14" pinfunction="GPIO11_14" pintype="bidirectional+no_connect" />
+    </net>
+    <net code="61" name="unconnected-(U1-GPIO12-Pad15)" class="Default">
+      <node ref="U1" pin="15" pinfunction="GPIO12_15" pintype="bidirectional+no_connect" />
+    </net>
+    <net code="62" name="unconnected-(U1-GPIO13-Pad16)" class="Default">
+      <node ref="U1" pin="16" pinfunction="GPIO13_16" pintype="bidirectional+no_connect" />
+    </net>
+    <net code="63" name="unconnected-(U1-GPIO14-Pad17)" class="Default">
+      <node ref="U1" pin="17" pinfunction="GPIO14_17" pintype="bidirectional+no_connect" />
+    </net>
+    <net code="64" name="unconnected-(U1-GPIO15-Pad18)" class="Default">
+      <node ref="U1" pin="18" pinfunction="GPIO15_18" pintype="bidirectional+no_connect" />
+    </net>
+    <net code="65" name="unconnected-(U1-GPIO16-Pad27)" class="Default">
+      <node ref="U1" pin="27" pinfunction="GPIO16_27" pintype="bidirectional+no_connect" />
+    </net>
+    <net code="66" name="unconnected-(U1-GPIO17-Pad28)" class="Default">
+      <node ref="U1" pin="28" pinfunction="GPIO17_28" pintype="bidirectional+no_connect" />
+    </net>
+    <net code="67" name="unconnected-(U1-GPIO18-Pad29)" class="Default">
+      <node ref="U1" pin="29" pinfunction="GPIO18_29" pintype="bidirectional+no_connect" />
+    </net>
+    <net code="68" name="unconnected-(U1-GPIO19-Pad30)" class="Default">
+      <node ref="U1" pin="30" pinfunction="GPIO19_30" pintype="bidirectional+no_connect" />
+    </net>
+    <net code="69" name="unconnected-(U1-GPIO20-Pad31)" class="Default">
+      <node ref="U1" pin="31" pinfunction="GPIO20_31" pintype="bidirectional+no_connect" />
+    </net>
+    <net code="70" name="unconnected-(U1-GPIO21-Pad32)" class="Default">
+      <node ref="U1" pin="32" pinfunction="GPIO21_32" pintype="bidirectional+no_connect" />
+    </net>
+    <net code="71" name="unconnected-(U1-GPIO22-Pad34)" class="Default">
+      <node ref="U1" pin="34" pinfunction="GPIO22_34" pintype="bidirectional+no_connect" />
+    </net>
+    <net code="72" name="unconnected-(U1-GPIO24-Pad36)" class="Default">
+      <node ref="U1" pin="36" pinfunction="GPIO24_36" pintype="bidirectional+no_connect" />
+    </net>
+    <net code="73" name="unconnected-(U1-GPIO26/ADC0-Pad38)" class="Default">
+      <node ref="U1" pin="38" pinfunction="GPIO26/ADC0_38" pintype="bidirectional+no_connect" />
+    </net>
+    <net code="74" name="unconnected-(U1-GPIO27/ADC1-Pad39)" class="Default">
+      <node ref="U1" pin="39" pinfunction="GPIO27/ADC1_39" pintype="bidirectional+no_connect" />
+    </net>
+    <net code="75" name="unconnected-(U1-GPIO28/ADC2-Pad40)" class="Default">
+      <node ref="U1" pin="40" pinfunction="GPIO28/ADC2_40" pintype="bidirectional+no_connect" />
+    </net>
+    <net code="76" name="unconnected-(U1-GPIO29/ADC3-Pad41)" class="Default">
+      <node ref="U1" pin="41" pinfunction="GPIO29/ADC3_41" pintype="bidirectional+no_connect" />
+    </net>
+    <net code="77" name="unconnected-(U3-NC-Pad4)" class="Default">
+      <node ref="U3" pin="4" pinfunction="NC_4" pintype="no_connect" />
+    </net>
+  </nets>
+</export>

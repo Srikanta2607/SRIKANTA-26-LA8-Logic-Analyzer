@@ -1,0 +1,30 @@
+Synthetic original (sigrok replay)
+Samplerate: 24000000
+Channels: 8
+- D2: logic
+- D3: logic
+- D4: logic
+- D5: logic
+- D6: logic
+- D7: logic
+- D8: logic
+- D9: logic
+Logic unitsize: 1
+Logic sample count: 65536
+PASS all 65,536 bytes match the Phase 6 fixture
+Original archive SHA-256 e9f1f2387a032f61803c4c20435a5fdac447d12b5fdb893d4879023f306658f5
+D2 | 65,287 transitions
+D3 | 32,643 transitions
+D4 | 16,321 transitions
+D5 | 8,160 transitions
+D6 | 4,080 transitions
+D7 | 2,040 transitions
+D8 | 1,020 transitions
+D9 | 510 transitions
+
+Synthetic protocol decodes
+UART | Logic sample count: 9583 | uart=tx-data | L / A / - / 8
+SPI | Logic sample count: 936 | spi=mosi-transfer | 9F 00 00 00
+SPI | Logic sample count: 936 | spi=miso-transfer | 00 EF 40 15
+I2C | Logic sample count: 10320 | i2c=addr-data | Start / Write / Address write: 50 / ACK / Data write: 10 / ACK / Start repeat / Read / Address read: 50 / ACK / Data read: A5 / NACK / Stop
+PASS decoded UART, SPI and I2C match the designed messages

@@ -1,0 +1,69 @@
+Ref,MPN,Footprint,Side,X from left mm,Y from top mm,Rotation deg,Numbered terminals,Drawing check,Source
+C1,GRM21BR71A225KA01L,Capacitor_SMD:C_0805_2012Metric,F.Cu,8.0,24.55,-90.0,2,Murata 2012 metric,https://datasheet.octopart.com/GRM21BR71A225KA01K-Murata-datasheet-138744902.pdf
+C2,GRM21BR71A225KA01L,Capacitor_SMD:C_0805_2012Metric,F.Cu,14.65,24.0,-90.0,2,Murata 2012 metric,https://datasheet.octopart.com/GRM21BR71A225KA01K-Murata-datasheet-138744902.pdf
+C3,GRM188R71C105KA12D,Capacitor_SMD:C_0603_1608Metric,B.Cu,20.3,22.9,0.0,2,Murata 1608 metric,https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM188R71C105KA12-01.pdf
+C4,GRM188R71C105KA12D,Capacitor_SMD:C_0603_1608Metric,B.Cu,19.2,20.4,90.0,2,Murata 1608 metric,https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM188R71C105KA12-01.pdf
+C5,GRM155R71E104KE14D,Capacitor_SMD:C_0402_1005Metric,B.Cu,25.4,20.3,90.0,2,Murata 1005 metric,https://datasheet.octopart.com/GRM155R71E104KE14D-Murata-datasheet-138740936.pdf
+C6,GRM155R71E104KE14D,Capacitor_SMD:C_0402_1005Metric,B.Cu,25.4,16.7,-90.0,2,Murata 1005 metric,https://datasheet.octopart.com/GRM155R71E104KE14D-Murata-datasheet-138740936.pdf
+C7,GRM155R71E104KE14D,Capacitor_SMD:C_0402_1005Metric,B.Cu,22.05,14.15,0.0,2,Murata 1005 metric,https://datasheet.octopart.com/GRM155R71E104KE14D-Murata-datasheet-138740936.pdf
+C8,GRM155R71E104KE14D,Capacitor_SMD:C_0402_1005Metric,B.Cu,18.0,16.7,-90.0,2,Murata 1005 metric,https://datasheet.octopart.com/GRM155R71E104KE14D-Murata-datasheet-138740936.pdf
+C9,GRM155R71E104KE14D,Capacitor_SMD:C_0402_1005Metric,B.Cu,17.3,19.9,180.0,2,Murata 1005 metric,https://datasheet.octopart.com/GRM155R71E104KE14D-Murata-datasheet-138740936.pdf
+C10,GRM155R71E104KE14D,Capacitor_SMD:C_0402_1005Metric,B.Cu,22.0,20.0,0.0,2,Murata 1005 metric,https://datasheet.octopart.com/GRM155R71E104KE14D-Murata-datasheet-138740936.pdf
+C11,GRM155R71E104KE14D,Capacitor_SMD:C_0402_1005Metric,B.Cu,21.1,21.4,180.0,2,Murata 1005 metric,https://datasheet.octopart.com/GRM155R71E104KE14D-Murata-datasheet-138740936.pdf
+C12,GRM155R71E104KE14D,Capacitor_SMD:C_0402_1005Metric,B.Cu,17.3,21.1,180.0,2,Murata 1005 metric,https://datasheet.octopart.com/GRM155R71E104KE14D-Murata-datasheet-138740936.pdf
+C13,GRM155R71E104KE14D,Capacitor_SMD:C_0402_1005Metric,B.Cu,20.8,12.9,180.0,2,Murata 1005 metric,https://datasheet.octopart.com/GRM155R71E104KE14D-Murata-datasheet-138740936.pdf
+C14,GRM155R71E104KE14D,Capacitor_SMD:C_0402_1005Metric,B.Cu,22.8,21.6,-90.0,2,Murata 1005 metric,https://datasheet.octopart.com/GRM155R71E104KE14D-Murata-datasheet-138740936.pdf
+C15,GRM155R71E104KE14D,Capacitor_SMD:C_0402_1005Metric,F.Cu,30.6,26.35,0.0,2,Murata 1005 metric,https://datasheet.octopart.com/GRM155R71E104KE14D-Murata-datasheet-138740936.pdf
+C16,GRM155R71E104KE14D,Capacitor_SMD:C_0402_1005Metric,F.Cu,33.125,21.85,90.0,2,Murata 1005 metric,https://datasheet.octopart.com/GRM155R71E104KE14D-Murata-datasheet-138740936.pdf
+C17,GRM1555C1H150JA01D,Capacitor_SMD:C_0402_1005Metric,F.Cu,24.45,11.4,90.0,2,Murata 1005 metric,https://datasheet.octopart.com/GRM1555C1H150JA01D-Murata-datasheet-62317047.pdf
+C18,GRM1555C1H150JA01D,Capacitor_SMD:C_0402_1005Metric,F.Cu,19.1,7.8,0.0,2,Murata 1005 metric,https://datasheet.octopart.com/GRM1555C1H150JA01D-Murata-datasheet-62317047.pdf
+D1,TPD4E1U06DCKR,Analyzer_Parts:TI_DCK0006A,B.Cu,37.1,12.3,90.0,6,"TI DCK0006A six lands, 0.65 pitch, rows 2.20 apart; NC5 and GND2",https://www.ti.com/lit/ds/symlink/tpd4e1u06.pdf
+D2,TPD4E1U06DCKR,Analyzer_Parts:TI_DCK0006A,B.Cu,37.1,22.6,90.0,6,"TI DCK0006A six lands, 0.65 pitch, rows 2.20 apart; NC5 and GND2",https://www.ti.com/lit/ds/symlink/tpd4e1u06.pdf
+D3,TPD4E1U06DCKR,Analyzer_Parts:TI_DCK0006A,F.Cu,9.6,17.0,90.0,6,"TI DCK0006A six lands, 0.65 pitch, rows 2.20 apart; NC5 and GND2",https://www.ti.com/lit/ds/symlink/tpd4e1u06.pdf
+D4,APT1608SGC,LED_SMD:LED_0603_1608Metric,F.Cu,35.8,3.0,0.0,2,"Kingbright 1608 metric, land 1 cathode",https://www.kingbrightusa.com/images/catalog/SPEC/APT1608SGC.pdf
+D5,APT1608SURCK,LED_SMD:LED_0603_1608Metric,F.Cu,39.3,3.0,0.0,2,"Kingbright 1608 metric, land 1 cathode",https://www.kingbrightusa.com/images/catalog/SPEC/APT1608SURCK.pdf
+H1,,MountingHole:MountingHole_3.2mm_M3,F.Cu,4.0,3.65,0.0,0,Board-defined M3 NPTH,reports/Engineering.md
+H2,,MountingHole:MountingHole_3.2mm_M3,F.Cu,46.35,3.65,0.0,0,Board-defined M3 NPTH,reports/Engineering.md
+H3,,MountingHole:MountingHole_3.2mm_M3,F.Cu,46.35,31.35,0.0,0,Board-defined M3 NPTH,reports/Engineering.md
+H4,,MountingHole:MountingHole_3.2mm_M3,F.Cu,4.0,31.35,0.0,0,Board-defined M3 NPTH,reports/Engineering.md
+J1,USB4085-GF-A,Analyzer_Parts:GCT_USB4085,F.Cu,6.1,14.025,-90.0,17,"GCT Rev B sheet 2, 16 x Ø0.40 PTH / Ø0.65 land, four plated slots",https://gct.co/files/drawings/usb4085.pdf
+J2,TSW-108-07-G-D,Connector_PinHeader_2.54mm:PinHeader_2x08_P2.54mm_Vertical,F.Cu,39.8,8.61,0.0,16,"Samtec TSW 2.54 pitch, finished hole within 1.02 +/-0.03 nominal range",https://suddendocs.samtec.com/catalog_english/tsw_th.pdf
+J3,TSW-104-07-G-S,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,F.Cu,10.1,31.4,90.0,4,"Samtec TSW 2.54 pitch, finished hole within 1.02 +/-0.03 nominal range",https://suddendocs.samtec.com/catalog_english/tsw_th.pdf
+R1,RC0603FR-07220RL,Resistor_SMD:R_0603_1608Metric,F.Cu,34.85,9.3,90.0,2,"Yageo RC, 1608 metric body",https://www.yageogroup.com/component-documentation/download/specsheet/RC0603FR-07220RL
+R2,RC0603FR-07220RL,Resistor_SMD:R_0603_1608Metric,F.Cu,36.55,11.58,90.0,2,"Yageo RC, 1608 metric body",https://www.yageogroup.com/component-documentation/download/specsheet/RC0603FR-07220RL
+R3,RC0603FR-07220RL,Resistor_SMD:R_0603_1608Metric,F.Cu,34.85,13.86,90.0,2,"Yageo RC, 1608 metric body",https://www.yageogroup.com/component-documentation/download/specsheet/RC0603FR-07220RL
+R4,RC0603FR-07220RL,Resistor_SMD:R_0603_1608Metric,F.Cu,36.55,16.14,90.0,2,"Yageo RC, 1608 metric body",https://www.yageogroup.com/component-documentation/download/specsheet/RC0603FR-07220RL
+R5,RC0603FR-07220RL,Resistor_SMD:R_0603_1608Metric,F.Cu,34.85,18.42,90.0,2,"Yageo RC, 1608 metric body",https://www.yageogroup.com/component-documentation/download/specsheet/RC0603FR-07220RL
+R6,RC0603FR-07220RL,Resistor_SMD:R_0603_1608Metric,F.Cu,36.55,20.7,90.0,2,"Yageo RC, 1608 metric body",https://www.yageogroup.com/component-documentation/download/specsheet/RC0603FR-07220RL
+R7,RC0603FR-07220RL,Resistor_SMD:R_0603_1608Metric,F.Cu,34.85,22.98,90.0,2,"Yageo RC, 1608 metric body",https://www.yageogroup.com/component-documentation/download/specsheet/RC0603FR-07220RL
+R8,RC0603FR-07220RL,Resistor_SMD:R_0603_1608Metric,F.Cu,36.55,25.26,90.0,2,"Yageo RC, 1608 metric body",https://www.yageogroup.com/component-documentation/download/specsheet/RC0603FR-07220RL
+R9,RC0603FR-0747KL,Resistor_SMD:R_0603_1608Metric,B.Cu,33.4,9.3,0.0,2,"Yageo RC, 1608 metric body",https://www.yageogroup.com/component-documentation/download/specsheet/RC0603FR-0747KL
+R10,RC0603FR-0747KL,Resistor_SMD:R_0603_1608Metric,B.Cu,33.4,11.58,0.0,2,"Yageo RC, 1608 metric body",https://www.yageogroup.com/component-documentation/download/specsheet/RC0603FR-0747KL
+R11,RC0603FR-0747KL,Resistor_SMD:R_0603_1608Metric,B.Cu,33.4,13.86,0.0,2,"Yageo RC, 1608 metric body",https://www.yageogroup.com/component-documentation/download/specsheet/RC0603FR-0747KL
+R12,RC0603FR-0747KL,Resistor_SMD:R_0603_1608Metric,B.Cu,33.4,16.14,0.0,2,"Yageo RC, 1608 metric body",https://www.yageogroup.com/component-documentation/download/specsheet/RC0603FR-0747KL
+R13,RC0603FR-0747KL,Resistor_SMD:R_0603_1608Metric,B.Cu,33.4,18.42,0.0,2,"Yageo RC, 1608 metric body",https://www.yageogroup.com/component-documentation/download/specsheet/RC0603FR-0747KL
+R14,RC0603FR-0747KL,Resistor_SMD:R_0603_1608Metric,B.Cu,33.4,20.7,0.0,2,"Yageo RC, 1608 metric body",https://www.yageogroup.com/component-documentation/download/specsheet/RC0603FR-0747KL
+R15,RC0603FR-0747KL,Resistor_SMD:R_0603_1608Metric,B.Cu,33.4,22.98,0.0,2,"Yageo RC, 1608 metric body",https://www.yageogroup.com/component-documentation/download/specsheet/RC0603FR-0747KL
+R16,RC0603FR-0747KL,Resistor_SMD:R_0603_1608Metric,B.Cu,33.4,25.26,0.0,2,"Yageo RC, 1608 metric body",https://www.yageogroup.com/component-documentation/download/specsheet/RC0603FR-0747KL
+R17,RC0603FR-075K1L,Resistor_SMD:R_0603_1608Metric,F.Cu,9.6,13.3,90.0,2,"Yageo RC, 1608 metric body",https://www.yageogroup.com/component-documentation/download/specsheet/RC0603FR-075K1L
+R18,RC0603FR-075K1L,Resistor_SMD:R_0603_1608Metric,F.Cu,11.35,13.3,90.0,2,"Yageo RC, 1608 metric body",https://www.yageogroup.com/component-documentation/download/specsheet/RC0603FR-075K1L
+R19,RC0603FR-0727RL,Resistor_SMD:R_0603_1608Metric,F.Cu,19.65,23.55,90.0,2,"Yageo RC, 1608 metric body",https://www.yageogroup.com/component-documentation/download/specsheet/RC0603FR-0727RL
+R20,RC0603FR-0727RL,Resistor_SMD:R_0603_1608Metric,F.Cu,21.35,23.55,90.0,2,"Yageo RC, 1608 metric body",https://www.yageogroup.com/component-documentation/download/specsheet/RC0603FR-0727RL
+R21,RC0603FR-0710KL,Resistor_SMD:R_0603_1608Metric,F.Cu,18.15,27.25,90.0,2,"Yageo RC, 1608 metric body",https://www.yageogroup.com/component-documentation/download/specsheet/RC0603FR-0710KL
+R22,RC0603FR-071KL,Resistor_SMD:R_0603_1608Metric,F.Cu,16.45,27.25,90.0,2,"Yageo RC, 1608 metric body",https://www.yageogroup.com/component-documentation/download/specsheet/RC0603FR-071KL
+R23,RC0603FR-071KL,Resistor_SMD:R_0603_1608Metric,F.Cu,18.85,11.45,-90.0,2,"Yageo RC, 1608 metric body",https://www.yageogroup.com/component-documentation/download/specsheet/RC0603FR-071KL
+R24,RC0603FR-075K1L,Resistor_SMD:R_0603_1608Metric,F.Cu,35.8,5.1,0.0,2,"Yageo RC, 1608 metric body",https://www.yageogroup.com/component-documentation/download/specsheet/RC0603FR-075K1L
+R25,RC0603FR-071KL,Resistor_SMD:R_0603_1608Metric,F.Cu,39.3,5.1,0.0,2,"Yageo RC, 1608 metric body",https://www.yageogroup.com/component-documentation/download/specsheet/RC0603FR-071KL
+R26,RC0603FR-0710KL,Resistor_SMD:R_0603_1608Metric,F.Cu,30.8,22.6,0.0,2,"Yageo RC, 1608 metric body",https://www.yageogroup.com/component-documentation/download/specsheet/RC0603FR-0710KL
+SW1,B3F-1000,Analyzer_Parts:Omron_B3F-1000,F.Cu,10.1,2.0,0.0,2,"B3F-1000; common pairs in each 6.5 mm row, rows 4.5 mm apart",https://omronfs.omron.com/en_US/ecb/products/pdf/en-b3f.pdf
+SW2,B3F-1000,Analyzer_Parts:Omron_B3F-1000,F.Cu,25.3,2.0,0.0,2,"B3F-1000; common pairs in each 6.5 mm row, rows 4.5 mm apart",https://omronfs.omron.com/en_US/ecb/products/pdf/en-b3f.pdf
+TP1,,TestPoint:TestPoint_Pad_D1.5mm,B.Cu,8.0,24.0,0.0,1,Board-defined 1.5 mm exposed test land,reports/Engineering.md
+TP2,,TestPoint:TestPoint_Pad_D1.5mm,B.Cu,12.45,24.0,0.0,1,Board-defined 1.5 mm exposed test land,reports/Engineering.md
+TP3,,TestPoint:TestPoint_Pad_D1.5mm,B.Cu,16.9,24.0,0.0,1,Board-defined 1.5 mm exposed test land,reports/Engineering.md
+TP4,,TestPoint:TestPoint_Pad_D1.5mm,B.Cu,26.25,27.0,0.0,1,Board-defined 1.5 mm exposed test land,reports/Engineering.md
+TP5,,TestPoint:TestPoint_Pad_D1.5mm,B.Cu,30.75,27.0,0.0,1,Board-defined 1.5 mm exposed test land,reports/Engineering.md
+U1,SC0914(7),Package_DFN_QFN:QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm,F.Cu,21.7,17.7,180.0,57,"RP2040 QFN56+EP, 7 x 7, pitch 0.40",https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf
+U2,W25Q16JVSSIQ,Package_SO:SOIC-8_5.3x5.3mm_P1.27mm,F.Cu,24.65,28.25,0.0,8,"Winbond SS 208-mil SOIC8, pitch 1.27",https://www.winbond.com/hq/product/code-storage-flash/qspi-nor/w25q-jv/?__locale=en&partNo=W25Q16JVSSIQ
+U3,TLV75533PDBVR,Package_TO_SOT_SMD:SOT-23-5,F.Cu,11.25,24.55,0.0,5,"TI DBV0005A SOT-23, pitch 0.95; IPC land pattern",https://www.ti.com/lit/ds/symlink/tlv755p.pdf
+U4,SN74LVC244APWR,Analyzer_Parts:TI_PW0020A,F.Cu,30.2,16.65,-90.0,20,"TI PW0020A, 4.4 x 6.5, pitch 0.65",https://www.ti.com/lit/ds/symlink/sn74lvc244a.pdf
+X1,ABM8-272-T3,Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm,F.Cu,21.65,10.6,90.0,4,"Abracon drawing 456603, 3225, electrodes 1/3, case 2/4",https://abracon.com/datasheets/ABM8-272-T3.pdf

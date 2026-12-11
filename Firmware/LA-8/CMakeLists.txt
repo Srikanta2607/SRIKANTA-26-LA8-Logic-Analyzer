@@ -1,0 +1,21 @@
+cmake_minimum_required(VERSION 3.16)
+set(PICO_BOARD la8)
+set(PICO_BOARD_HEADER_DIRS "${CMAKE_CURRENT_SOURCE_DIR}/boards")
+set(PICO_NO_PICOTOOL 1)
+include($ENV{PICO_SDK_PATH}/external/pico_sdk_import.cmake)
+project(la8 C CXX ASM)
+pico_sdk_init()
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+add_executable(la8 main.c capture.c protocol.c usb.c)
+target_compile_features(la8 PRIVATE c_std_11)
+target_include_directories(la8 PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(la8 PRIVATE pico_stdlib hardware_pio hardware_dma hardware_clocks pico_unique_id tinyusb_device)
+pico_enable_stdio_uart(la8 0)
+pico_enable_stdio_usb(la8 0)
+pico_set_program_name(la8 "SRIKANTA_26 LA-8")
+pico_set_program_version(la8 "1.0")
+pico_add_extra_outputs(la8)
+add_custom_command(TARGET la8 POST_BUILD
+    COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/uf2.py"
+            "${CMAKE_CURRENT_BINARY_DIR}/la8.bin" "${CMAKE_CURRENT_BINARY_DIR}/la8.uf2"
+    VERBATIM)
